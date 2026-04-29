@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>高校精准帮扶平台 | 完整交互原型（全模块可切换）</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #eef2f8;
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, 'Microsoft YaHei', sans-serif;
+            color: #1e2f3e;
+            padding: 24px 20px;
+        }
+
+        .app-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.12);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .top-bar {
+            background: #fff;
+            padding: 0 28px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #e6edf2;
+        }
+        .logo-area h2 {
+            font-size: 1.4rem;
+            background: linear-gradient(135deg, #1f6e8c, #2c7da0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .logo-area span {
+            font-size: 0.8rem;
+            background: #eef3fc;
+            padding: 2px 10px;
+            border-radius: 30px;
+            margin-left: 12px;
+            color: #2c7da0;
+        }
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .role-badge {
+            background: #f0f6fa;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #1f6e8c;
+        }
+
+        .main-layout {
+            display: flex;
+            min-height: 700px;
+        }
+        .sidebar {
+            width: 280px;
+            background: #f9fbfd;
+            border-right: 1px solid #e2eaf0;
+            padding: 28px 0;
+        }
+        .nav-item {
+            padding: 12px 24px;
+            margin: 4px 12px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #2c5a74;
+            transition: all 0.2s;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .nav-item.active {
+            background: #e2f0f5;
+            color: #1c6e8f;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .phase-badge {
+            background: #d9eaf3;
+            font-size: 0.65rem;
+            border-radius: 20px;
+            padding: 2px 8px;
+        }
+        .phase2-badge {
+            background: #fde6d2;
+            color: #b45f1b;
+        }
+        .content-area {
+            flex: 1;
+            padding: 28px 32px;
+            background: #ffffff;
+            overflow-x: auto;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 24px;
+            border: 1px solid #e2edf2;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+            margin-bottom: 28px;
+            overflow: hidden;
+        }
+        .card-header {
+            padding: 18px 24px;
+            border-bottom: 1px solid #edf2f6;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .card-header h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1f4e6e;
+        }
+        .btn-sm {
+            background: #eef2f8;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-sm-primary {
+            background: #2c7da0;
+            color: white;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #cbdde6;
+        }
+        .tag {
+            background: #e9f3f8;
+            padding: 4px 10px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #2c7da0;
+            display: inline-block;
+        }
+        .tag-warning {
+            background: #fee2e2;
+            color: #c0392b;
+        }
+        .tag-success {
+            background: #e1f3ea;
+            color: #2b7a4b;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .data-table th {
+            text-align: left;
+            padding: 14px 16px;
+            background-color: #f8fafc;
+            font-weight: 600;
+            color: #2c5f7a;
+            border-bottom: 1px solid #e2edf2;
+        }
+        .data-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #f0f4f9;
+            vertical-align: middle;
+        }
+        .data-table tr.selected {
+            background: #e3f2f7;
+        }
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .timeline-item {
+            padding: 14px 0;
+            border-bottom: 1px solid #f0f4f8;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+        .timeline-item.selected {
+            background: #e3f2f7;
+            margin: 0 -24px;
+            padding-left: 24px;
+            padding-right: 24px;
+        }
+        .record-content-preview {
+            white-space: normal;
+            word-break: break-all;
+        }
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+        .pagination button {
+            padding: 6px 12px;
+            border-radius: 30px;
+            background: #eef2f8;
+            border: none;
+            cursor: pointer;
+        }
+        .pagination button.active-page {
+            background: #2c7da0;
+            color: white;
+        }
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(2px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.2s;
+        }
+        .modal-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+        .modal-container {
+            background: white;
+            border-radius: 32px;
+            width: 700px;
+            max-width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 0;
+        }
+        .modal-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid #e2edf2;
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        .modal-body {
+            padding: 24px;
+        }
+        .modal-footer {
+            padding: 16px 24px;
+            border-top: 1px solid #e2edf2;
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #cde0e8;
+            border-radius: 20px;
+            font-family: inherit;
+        }
+        .view-container {
+            display: none;
+        }
+        .view-container.active-view {
+            display: block;
+        }
+        .search-input {
+            border: 1px solid #cde0e8;
+            padding: 8px 16px;
+            border-radius: 40px;
+            width: 260px;
+            outline: none;
+        }
+        .text-muted {
+            color: #6f8faa;
+            font-size: 0.75rem;
+        }
+        .student-info-card {
+            background: #f0f7fc;
+            border-radius: 20px;
+            padding: 12px 16px;
+            margin-bottom: 16px;
+            border-left: 4px solid #2c7da0;
+        }
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+        .stat-card {
+            background: #f8fafc;
+            border-radius: 24px;
+            padding: 16px 20px;
+            border-left: 5px solid #2c7da0;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #1f4e6e;
+        }
+        .chart-container {
+            position: relative;
+            height: 280px;
+            margin: 15px 0;
+        }
+        canvas {
+            max-height: 260px;
+            width: 100%;
+            cursor: pointer;
+        }
+        @media (max-width: 1000px) {
+            .dashboard-stats { grid-template-columns: repeat(2,1fr); }
+            .main-layout { flex-direction: column; }
+            .sidebar { width: 100%; display: flex; flex-wrap: wrap; border-right: none; border-bottom: 1px solid #e2eaf0; padding: 12px; }
+            .nav-item { margin: 2px; }
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="app-container">
+    <div class="top-bar">
+        <div class="logo-area"><h2>📚 高校精准帮扶平台 <span>完整交互原型</span></h2></div>
+        <div class="user-info"><div class="role-badge">👩‍🏫 校级管理员 / 辅导员</div></div>
+    </div>
+    <div class="main-layout">
+        <div class="sidebar">
+            <div class="nav-item" data-view="identify">🎯 1. 困难识别与认定 <span class="phase-badge phase2-badge">二期</span></div>
+            <div class="nav-item" data-view="archives">📁 2. 一人一档中心 <span class="phase-badge">一期</span></div>
+            <div class="nav-item" data-view="plan">📝 3. 帮扶计划制定 <span class="phase-badge phase2-badge">二期</span></div>
+            <div class="nav-item" data-view="tracking">📋 4. 过程跟踪台账 <span class="phase-badge">一期</span></div>
+            <div class="nav-item" data-view="dashboard">📊 5. 智能评估大屏 <span class="phase-badge phase2-badge">二期</span></div>
+        </div>
+        <div class="content-area">
+            <!-- 困难识别与认定 -->
+            <div id="viewIdentify" class="view-container">
+                <div class="card">
+                    <div class="card-header"><h3>📝 学生困难申请</h3><button class="btn-sm btn-sm-primary" id="newStudentApplyBtn">➕ 学生提交申请</button></div>
+                    <div style="overflow-x:auto; padding:0 24px 20px 24px;"><table class="data-table"><thead><tr><th>申请人</th><th>学号</th><th>申请理由</th><th>申请时间</th><th>状态</th><th>学院老师认定</th></tr></thead><tbody id="applyListBody"></tbody></table></div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h3>🤖 智能识别预警</h3><button class="btn-sm btn-outline" id="refreshAlerts">🔄 刷新预警</button></div>
+                    <div style="padding:0 24px 12px 24px;"><table class="data-table"><thead><tr><th>姓名/学号</th><th>预警指标</th><th>风险等级</th><th>建议认定等级</th><th>操作</th></tr></thead><tbody id="alertTableBody"></tbody></table></div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h3>📋 已认定困难学生库</h3><button class="btn-sm btn-sm-primary" id="manualAddBtn">➕ 手动新增认定</button></div>
+                    <div style="overflow-x:auto; padding:0 24px 20px 24px;"><table class="data-table"><thead><tr><th>姓名</th><th>困难等级</th><th>认定时间</th><th>状态</th><th>操作</th></tr></thead><tbody id="certifiedList"></tbody></table></div>
+                </div>
+                <div class="card"><div class="card-header"><h3>📋 调研/家访记录</h3><button class="btn-sm btn-sm-primary" id="addSurveyBtn">➕ 新增调研记录</button></div><div id="surveyList" style="padding:0 24px 20px 24px;"></div></div>
+            </div>
+
+            <!-- 一人一档中心 -->
+            <div id="viewArchives" class="view-container">
+                <div class="card">
+                    <div class="card-header"><h3>📂 一人一档中心 · 困难学生档案库</h3><div><button class="btn-sm btn-outline" id="exportArchivesBtn">📎 导出档案</button><button class="btn-sm btn-sm-primary" id="newArchiveBtn">➕ 新建档案</button></div></div>
+                    <div style="padding:0 24px 12px 24px;"><div class="search-bar"><input type="text" id="searchInput" class="search-input" placeholder="按姓名/学号搜索"><button class="btn-sm btn-outline" id="searchBtn">🔍 筛选</button></div></div>
+                    <div style="overflow-x:auto;"><table class="data-table"><thead><tr><th>姓名/学号</th><th>困难类型/等级</th><th>家庭情况摘要</th><th>帮扶责任人</th><th>操作</th></tr></thead><tbody id="studentTableBody"></tbody></table></div>
+                    <div id="archivesPagination" class="pagination"></div>
+                </div>
+            </div>
+
+            <!-- 帮扶计划制定 -->
+            <div id="viewPlan" class="view-container">
+                <div class="card">
+                    <div class="card-header"><h3>📌 帮扶计划引擎 · 一人一策智能推荐</h3></div>
+                    <div style="padding:0 24px 20px 24px;">
+                        <div class="flex-between" style="margin-bottom:16px; gap:12px; flex-wrap:wrap;">
+                            <div style="flex:2;"><label>选择学生：</label><input type="text" id="studentSearchInput" class="search-input" placeholder="输入姓名/学号快速筛选" style="width:200px;"><select id="planStudentSelect" style="border-radius:20px; padding:6px 12px; width:250px;"></select></div>
+                        </div>
+                        <div class="student-info-card"><div id="studentBasicInfo">请选择学生</div></div>
+                        <div class="card" style="background:#fafefd; padding:16px; margin-bottom:20px;"><strong>✨ 智能推荐措施</strong><div id="recommendList" style="margin-top:12px;"></div></div>
+                        <div><strong>📝 制定个性化帮扶方案</strong></div>
+                        <textarea id="customPlanContent" rows="6" style="width:100%; border-radius:20px; border:1px solid #cde0e8; padding:12px; margin-top:8px;"></textarea>
+                        <div style="margin-top:16px;"><label><strong>📋 选择帮扶模板（快速填充）</strong></label><select id="templateSelect" style="width:100%; border-radius:20px; padding:8px 12px; margin-top:6px;"><option value="">-- 请选择帮扶模板 --</option><option value="经济帮扶模板">💰 经济帮扶模板</option><option value="学业帮扶模板">📚 学业帮扶模板</option><option value="心理帮扶模板">🧠 心理帮扶模板</option><option value="就业帮扶模板">💼 就业帮扶模板</option><option value="综合发展模板">🌟 综合发展模板</option></select></div>
+                        <div style="margin-top:20px; display:flex; gap:12px; justify-content:flex-end;"><button class="btn-sm btn-outline" id="previewPlanBtn">预览方案</button><button class="btn-sm btn-sm-primary" id="savePlanBtn">保存帮扶计划</button></div>
+                    </div>
+                </div>
+                <div class="card"><div class="card-header"><h3>📋 已制定的帮扶计划列表</h3></div><div id="planList" style="padding:0 24px 20px 24px;"></div></div>
+            </div>
+
+            <!-- 过程跟踪台账 -->
+            <div id="viewTracking" class="view-container">
+                <div class="card">
+                    <div class="card-header"><h3>📋 过程跟踪台账 · 帮扶全流程记录</h3><div><button class="btn-sm btn-outline" id="exportTrackingBtn">📎 导出台账</button><button class="btn-sm btn-sm-primary" id="openAddRecordModalBtn">➕ 新增帮扶记录</button></div></div>
+                    <div style="padding:0 24px;"><div class="flex-between"><div>👩‍🎓 筛选学生：<select id="trackStudentSelect"></select></div><div><span class="tag" id="recordCountSpan">台账总数：0条</span></div></div></div>
+                    <div id="timelineContainer" style="padding:0 24px 20px 24px;"></div>
+                    <div id="trackingPagination" class="pagination"></div>
+                </div>
+            </div>
+
+            <!-- 智能评估大屏 -->
+            <div id="viewDashboard" class="view-container">
+                <div class="dashboard-stats" id="dashboardStats"></div>
+                <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:20px; margin-bottom:20px;">
+                    <div class="card"><div class="card-header"><h3>📈 困难类型分布</h3><span class="tag">点击查看详情</span></div><div class="card-body"><div class="chart-container"><canvas id="pieChart"></canvas></div></div></div>
+                    <div class="card"><div class="card-header"><h3>📉 学业预警趋势（月度）</h3><span class="tag">点击数据点查看明细</span></div><div class="card-body"><div class="chart-container"><canvas id="lineChart"></canvas></div></div></div>
+                </div>
+                <div class="card"><div class="card-header"><h3>📊 各学院帮扶成效对比</h3><span class="tag">点击柱子查看学院详情</span></div><div class="card-body"><div class="chart-container"><canvas id="barChart"></canvas></div></div></div>
+                <div class="card"><div class="card-header"><h3>🏆 各学院帮扶成效排行（详细数据）</h3></div><div id="collegeRanking" style="padding:0 24px 20px;"></div></div>
+            </div>
+        </div>
+    </div>
+    <footer style="text-align:center; padding:18px; border-top:1px solid #e6edf2; font-size:0.7rem;">完整交互原型 | 所有模块均可点击查看操作 | 学生申请+学院老师认定 | 智能评估大屏含交互图表</footer>
+</div>
+
+<div id="globalModal" class="modal-overlay"><div class="modal-container"><div class="modal-header" id="modalTitle">标题<span style="cursor:pointer;" id="closeModalBtn">&times;</span></div><div class="modal-body" id="modalBody"></div><div class="modal-footer" id="modalFooter"></div></div></div>
+
+<script>
+    // ---------- 全局模拟数据 ----------
+    let students = [];
+    const namePrefixes = ["李", "王", "张", "刘", "陈", "赵", "周", "吴", "郑", "林", "郭", "唐", "孙", "沈", "宋", "黄", "杨", "徐", "胡", "朱"];
+    const nameSuffixes = ["思源", "雅欣", "一航", "明远", "静怡", "浩然", "子涵", "雨桐", "宇航", "梓萱", "俊杰", "雨欣", "晨曦", "子轩", "若曦", "铭泽", "语嫣", "逸飞", "沐晴", "昊天"];
+    for (let i = 1; i <= 20; i++) {
+        let name = namePrefixes[i % namePrefixes.length] + nameSuffixes[i % nameSuffixes.length];
+        let studentId = `2024${String(10000 + i).slice(1)}`;
+        let difficulties = ["经济困难 (C级)", "经济困难 (B级)", "学业预警", "心理困难", "就业困难", "发展困难", "经济+学业", "经济+心理"];
+        let difficulty = difficulties[i % difficulties.length];
+        let families = [`家庭月收入低于${1000 + i*50}元`, `单亲家庭`, `低保户`, `建档立卡户`, `父母残疾`, `多子女上学`, `突发变故`];
+        let family = families[i % families.length] + (i % 3 === 0 ? "，医疗支出大" : "");
+        let helper = i % 2 === 0 ? "辅导员张敏" : "辅导员李华";
+        students.push({ id: `s${i}`, name, studentId, difficulty, family, helper, certTime: `2024-${(i%12)+1}-${(i%28)+1}`, status: "帮扶中" });
+    }
+
+    let studentApplies = [
+        { id: "a1", name: "陈思琪", studentId: "202411010101", reason: "父亲因病丧失劳动能力，家庭收入锐减", applyTime: "2025-04-01", status: "待认定" },
+        { id: "a2", name: "刘宇航", studentId: "202411020233", reason: "单亲家庭，母亲打零工收入不稳定", applyTime: "2025-04-02", status: "待认定" },
+        { id: "a3", name: "吴雨桐", studentId: "202411030311", reason: "突发火灾，家庭财产损失严重", applyTime: "2025-04-03", status: "已通过" }
+    ];
+
+    let helpRecords = [];
+    const recordTitles = ["学业帮扶·高数辅导", "经济帮扶·临时补助", "心理支持·谈心谈话", "就业指导·简历修改", "发展帮扶·技能培训"];
+    const recordTypes = ["学业帮扶", "经济帮扶", "心理帮扶", "就业帮扶", "发展帮扶"];
+    for (let i = 1; i <= 20; i++) {
+        let student = students[(i-1) % students.length];
+        helpRecords.push({ id: `r${i}`, studentName: student.name, title: recordTitles[i % recordTitles.length] + (i > 10 ? "·专项" : ""), type: recordTypes[i % recordTypes.length], date: `2025-${(i%12)+1}-${(i%28)+1}`, content: `第${i}次帮扶详细内容：进行了针对性辅导/资助，学生反馈良好。后续计划持续跟进。` });
+    }
+
+    let helpPlans = [{ studentName: "李思源", content: "经济+学业组合帮扶", date: "2025-03-01", detail: "助学金+辅导", status: "已通过" }];
+    let surveys = [{ studentName: "李思源", date: "2025-01-15", content: "家访了解到家庭确实困难，父亲残疾无劳动能力", recorder: "张敏" }];
+    const templateContents = {
+        "经济帮扶模板": "1. 国家助学金提档\n2. 勤工助学岗位\n3. 临时困难补助",
+        "学业帮扶模板": "1. 朋辈导师辅导\n2. 重修指导\n3. 学习计划",
+        "心理帮扶模板": "1. 心理咨询\n2. 团体辅导\n3. 心理韧性训练",
+        "就业帮扶模板": "1. 简历指导\n2. 求职补贴\n3. 实习推荐",
+        "综合发展模板": "1. 素质培训\n2. 社会实践\n3. 创新创业"
+    };
+
+    // 分页状态
+    let archivesCurrentPage = 1, trackingCurrentPage = 1;
+    const pageSize = 10;
+    let currentArchivesFilter = "", currentTrackingStudentFilter = "全部";
+
+    // 导出CSV
+    function exportToCSV(data, filename, headers) {
+        let csvRows = [headers.join(',')];
+        for (let row of data) {
+            let values = headers.map(h => { let val = row[h] !== undefined ? row[h] : ''; if (typeof val === 'string') val = val.replace(/"/g, '""'); if (val.includes(',') || val.includes('\n') || val.includes('"')) val = `"${val}"`; return val; });
+            csvRows.push(values.join(','));
+        }
+        const blob = new Blob(["\uFEFF" + csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = filename; document.body.appendChild(link); link.click(); document.body.removeChild(link);
+    }
+    function exportArchives() { let filtered = students.filter(s => s.name.includes(currentArchivesFilter) || s.studentId.includes(currentArchivesFilter)); exportToCSV(filtered.map(s=>({ '姓名':s.name, '学号':s.studentId, '困难类型':s.difficulty, '家庭情况':s.family, '帮扶责任人':s.helper })), `一人一档.csv`, ['姓名','学号','困难类型','家庭情况','帮扶责任人']); }
+    function exportTracking() { let filtered = helpRecords.filter(r => currentTrackingStudentFilter === "全部" || r.studentName === currentTrackingStudentFilter); exportToCSV(filtered.map(r=>({ '学生姓名':r.studentName, '帮扶主题':r.title, '帮扶类型':r.type, '帮扶日期':r.date, '详细内容':r.content })), `帮扶台账.csv`, ['学生姓名','帮扶主题','帮扶类型','帮扶日期','详细内容']); }
+
+    // 一人一档渲染（完整）
+    function renderStudentTable() {
+        let filtered = students.filter(s => s.name.includes(currentArchivesFilter) || s.studentId.includes(currentArchivesFilter));
+        const totalPages = Math.ceil(filtered.length / pageSize);
+        const start = (archivesCurrentPage - 1) * pageSize;
+        const pagedData = filtered.slice(start, start + pageSize);
+        let tbody = document.getElementById("studentTableBody");
+        tbody.innerHTML = pagedData.map(s => `<tr data-id="${s.id}"><td><strong>${s.name}</strong><br><span class="text-muted">${s.studentId}</span></td><td>${s.difficulty}</td><td>${s.family}</td><td>${s.helper}</td><td><button class="btn-sm view-archive-btn" data-id="${s.id}">📖 查看</button> <button class="btn-sm edit-archive-btn" data-id="${s.id}">✏️ 编辑</button></td></tr>`).join("");
+        // 行选中效果
+        document.querySelectorAll('#studentTableBody tr').forEach(row => { row.addEventListener('click', (e) => { if(e.target.classList.contains('btn-sm')) return; document.querySelectorAll('#studentTableBody tr').forEach(r=>r.classList.remove('selected')); row.classList.add('selected'); }); });
+        // 查看/编辑事件
+        document.querySelectorAll('.view-archive-btn').forEach(btn => btn.addEventListener('click', (e) => { e.stopPropagation(); let id = btn.getAttribute('data-id'); showArchiveDetail(id, 'view'); }));
+        document.querySelectorAll('.edit-archive-btn').forEach(btn => btn.addEventListener('click', (e) => { e.stopPropagation(); let id = btn.getAttribute('data-id'); showArchiveDetail(id, 'edit'); }));
+        // 分页控件
+        let paginationDiv = document.getElementById("archivesPagination");
+        if (paginationDiv) {
+            let html = `<button ${archivesCurrentPage===1?'disabled':''} id="archivesPrev">上一页</button>`;
+            for (let i = 1; i <= totalPages; i++) html += `<button class="${i===archivesCurrentPage?'active-page':''}" data-page="${i}">${i}</button>`;
+            html += `<button ${archivesCurrentPage===totalPages?'disabled':''} id="archivesNext">下一页</button>`;
+            paginationDiv.innerHTML = html;
+            document.querySelectorAll('#archivesPagination button[data-page]').forEach(btn => btn.addEventListener('click', () => { archivesCurrentPage = parseInt(btn.getAttribute('data-page')); renderStudentTable(); }));
+            document.getElementById("archivesPrev")?.addEventListener('click', () => { if(archivesCurrentPage>1){ archivesCurrentPage--; renderStudentTable(); } });
+            document.getElementById("archivesNext")?.addEventListener('click', () => { if(archivesCurrentPage<totalPages){ archivesCurrentPage++; renderStudentTable(); } });
+        }
+    }
+    function showArchiveDetail(studentId, mode) {
+        let student = students.find(s => s.id === studentId);
+        if (!student) return;
+        let isView = mode === 'view';
+        let title = isView ? `查看档案 - ${student.name}` : `编辑档案 - ${student.name}`;
+        let bodyHtml = `<div class="form-group"><label>姓名</label><input id="detailName" value="${student.name}" ${isView ? 'disabled' : ''}></div><div class="form-group"><label>学号</label><input id="detailStudentId" value="${student.studentId}" ${isView ? 'disabled' : ''}></div><div class="form-group"><label>困难类型</label><input id="detailDifficulty" value="${student.difficulty}" ${isView ? 'disabled' : ''}></div><div class="form-group"><label>家庭情况</label><textarea id="detailFamily" rows="2" ${isView ? 'disabled' : ''}>${student.family}</textarea></div><div class="form-group"><label>帮扶责任人</label><input id="detailHelper" value="${student.helper}" ${isView ? 'disabled' : ''}></div>`;
+        document.getElementById("modalTitle").innerHTML = title;
+        document.getElementById("modalBody").innerHTML = bodyHtml;
+        let footerHtml = `<button class="btn-sm" id="closeDetailModal">关闭</button>`;
+        if (!isView) footerHtml = `<button class="btn-sm btn-sm-primary" id="saveDetailBtn">保存修改</button><button class="btn-sm" id="cancelDetailBtn">取消</button>`;
+        document.getElementById("modalFooter").innerHTML = footerHtml;
+        let modal = document.getElementById("globalModal");
+        modal.classList.add("active");
+        if (!isView) {
+            document.getElementById("saveDetailBtn").onclick = () => {
+                student.name = document.getElementById("detailName").value;
+                student.studentId = document.getElementById("detailStudentId").value;
+                student.difficulty = document.getElementById("detailDifficulty").value;
+                student.family = document.getElementById("detailFamily").value;
+                student.helper = document.getElementById("detailHelper").value;
+                renderStudentTable();
+                modal.classList.remove("active");
+                alert("档案已更新");
+            };
+            document.getElementById("cancelDetailBtn").onclick = () => modal.classList.remove("active");
+        } else {
+            document.getElementById("closeDetailModal").onclick = () => modal.classList.remove("active");
+        }
+        document.getElementById("closeModalBtn").onclick = () => modal.classList.remove("active");
+    }
+
+    // 台账渲染（完整）
+    function renderTracking() {
+        let filtered = helpRecords.filter(r => currentTrackingStudentFilter === "全部" || r.studentName === currentTrackingStudentFilter);
+        const totalPages = Math.ceil(filtered.length / pageSize);
+        const start = (trackingCurrentPage - 1) * pageSize;
+        const pagedData = filtered.slice(start, start + pageSize);
+        let container = document.getElementById("timelineContainer");
+        if (pagedData.length === 0) { container.innerHTML = "<div class='timeline-item'>暂无记录</div>"; document.getElementById("recordCountSpan").innerText = `台账总数：${filtered.length}条`; return; }
+        let html = "";
+        pagedData.forEach((r) => {
+            let shortContent = r.content.length > 60 ? r.content.substring(0, 60) + "..." : r.content;
+            html += `<div class="timeline-item" data-id="${r.id}"><div class="flex-between"><div><strong>${r.title}</strong> <span class="tag">${r.type}</span> <span class="tag">${r.date}</span></div><div><button class="btn-sm view-full-record" data-content="${r.content.replace(/"/g, '&quot;')}" data-title="${r.title}" data-student="${r.studentName}">查看全部</button></div></div><div class="record-content-preview">${shortContent}</div><div class="text-muted">学生: ${r.studentName}</div></div>`;
+        });
+        container.innerHTML = html;
+        document.getElementById("recordCountSpan").innerText = `台账总数：${filtered.length}条`;
+        document.querySelectorAll('.timeline-item').forEach(item => { item.addEventListener('click', (e) => { if(e.target.classList.contains('btn-sm')) return; document.querySelectorAll('.timeline-item').forEach(i=>i.classList.remove('selected')); item.classList.add('selected'); }); });
+        document.querySelectorAll('.view-full-record').forEach(btn => btn.addEventListener('click', (e) => { e.stopPropagation(); alert(`完整帮扶记录\n标题：${btn.getAttribute('data-title')}\n学生：${btn.getAttribute('data-student')}\n内容：\n${btn.getAttribute('data-content')}`); }));
+        let paginationDiv = document.getElementById("trackingPagination");
+        if (paginationDiv) {
+            let html = `<button ${trackingCurrentPage===1?'disabled':''} id="trackingPrev">上一页</button>`;
+            for (let i = 1; i <= totalPages; i++) html += `<button class="${i===trackingCurrentPage?'active-page':''}" data-page="${i}">${i}</button>`;
+            html += `<button ${trackingCurrentPage===totalPages?'disabled':''} id="trackingNext">下一页</button>`;
+            paginationDiv.innerHTML = html;
+            document.querySelectorAll('#trackingPagination button[data-page]').forEach(btn => btn.addEventListener('click', () => { trackingCurrentPage = parseInt(btn.getAttribute('data-page')); renderTracking(); }));
+            document.getElementById("trackingPrev")?.addEventListener('click', () => { if(trackingCurrentPage>1){ trackingCurrentPage--; renderTracking(); } });
+            document.getElementById("trackingNext")?.addEventListener('click', () => { if(trackingCurrentPage<totalPages){ trackingCurrentPage++; renderTracking(); } });
+        }
+    }
+
+    // 新增帮扶记录模态框
+    function openAddRecordModal() {
+        let modalBody = `<div class="form-group"><label>帮扶主题</label><input id="recTitle" placeholder="例：高数一对一辅导"></div>
+                         <div class="form-group"><label>帮扶类型</label><select id="recType"><option>学业帮扶</option><option>经济帮扶</option><option>心理帮扶</option></select></div>
+                         <div class="form-group"><label>帮扶日期</label><input type="date" id="recDate" value="${new Date().toISOString().slice(0,10)}"></div>
+                         <div class="form-group"><label>选择学生</label><select id="recStudent">${students.map(s=>`<option>${s.name}</option>`).join("")}</select></div>
+                         <div class="form-group"><label>详细内容</label><textarea id="recContent" rows="5" placeholder="详细描述帮扶措施、学生反馈、后续计划..."></textarea></div>`;
+        document.getElementById("modalTitle").innerHTML = "新增帮扶记录";
+        document.getElementById("modalBody").innerHTML = modalBody;
+        document.getElementById("modalFooter").innerHTML = `<button class="btn-sm btn-sm-primary" id="saveRecordModalBtn">保存</button><button class="btn-sm" id="cancelRecordModalBtn">取消</button>`;
+        let modal = document.getElementById("globalModal");
+        modal.classList.add("active");
+        document.getElementById("saveRecordModalBtn").onclick = () => {
+            let title = document.getElementById("recTitle").value.trim();
+            let type = document.getElementById("recType").value;
+            let date = document.getElementById("recDate").value;
+            let student = document.getElementById("recStudent").value;
+            let content = document.getElementById("recContent").value.trim();
+            if (!title || !content) { alert("请填写完整"); return; }
+            helpRecords.push({ id: Date.now(), studentName: student, title, type, date, content });
+            renderTracking();
+            alert("添加成功");
+            modal.classList.remove("active");
+        };
+        document.getElementById("cancelRecordModalBtn").onclick = () => modal.classList.remove("active");
+        document.getElementById("closeModalBtn").onclick = () => modal.classList.remove("active");
+    }
+
+    // 学生申请相关
+    function renderApplyList() {
+        let tbody = document.getElementById("applyListBody");
+        tbody.innerHTML = studentApplies.map(a => `
+            <tr>
+                <td>${a.name}</td><td>${a.studentId}</td><td>${a.reason}</td><td>${a.applyTime}</td>
+                <td><span class="tag ${a.status === '待认定' ? 'tag-warning' : 'tag-success'}">${a.status}</span></td>
+                <td>${a.status === '待认定' ? `<button class="btn-sm approve-apply" data-id="${a.id}">✓ 认定通过</button> <button class="btn-sm reject-apply" data-id="${a.id}">✗ 驳回</button>` : '已处理'}</td>
+            </tr>
+        `).join("");
+        document.querySelectorAll('.approve-apply').forEach(btn => btn.addEventListener('click', (e) => { let id = btn.getAttribute('data-id'); approveApply(id); }));
+        document.querySelectorAll('.reject-apply').forEach(btn => btn.addEventListener('click', (e) => { let id = btn.getAttribute('data-id'); rejectApply(id); }));
+    }
+    function approveApply(id) {
+        let apply = studentApplies.find(a => a.id === id);
+        if (apply) {
+            apply.status = "已通过";
+            let existing = students.find(s => s.name === apply.name);
+            if (!existing) {
+                let newId = `s${students.length+1}`;
+                students.push({ id: newId, name: apply.name, studentId: apply.studentId, difficulty: "待定", family: apply.reason, helper: "待分配", certTime: new Date().toISOString().slice(0,10), status: "帮扶中" });
+            }
+            renderApplyList();
+            renderCertifiedList();
+            alert(`已认定学生 ${apply.name} 为困难生`);
+        }
+    }
+    function rejectApply(id) {
+        let apply = studentApplies.find(a => a.id === id);
+        if (apply) { apply.status = "已驳回"; renderApplyList(); alert(`已驳回 ${apply.name} 的申请`); }
+    }
+    function newStudentApply() {
+        let modalBody = `<div class="form-group"><label>姓名</label><input id="applyName" placeholder="请输入姓名"></div>
+                         <div class="form-group"><label>学号</label><input id="applyStudentId" placeholder="请输入学号"></div>
+                         <div class="form-group"><label>申请理由</label><textarea id="applyReason" rows="3" placeholder="详细描述家庭困难情况..."></textarea></div>`;
+        document.getElementById("modalTitle").innerHTML = "学生困难申请";
+        document.getElementById("modalBody").innerHTML = modalBody;
+        document.getElementById("modalFooter").innerHTML = `<button class="btn-sm btn-sm-primary" id="submitApplyBtn">提交申请</button><button class="btn-sm" id="cancelApplyBtn">取消</button>`;
+        let modal = document.getElementById("globalModal");
+        modal.classList.add("active");
+        document.getElementById("submitApplyBtn").onclick = () => {
+            let name = document.getElementById("applyName").value.trim();
+            let studentId = document.getElementById("applyStudentId").value.trim();
+            let reason = document.getElementById("applyReason").value.trim();
+            if (!name || !studentId || !reason) { alert("请填写完整信息"); return; }
+            studentApplies.push({ id: `a${Date.now()}`, name, studentId, reason, applyTime: new Date().toISOString().slice(0,10), status: "待认定" });
+            renderApplyList();
+            modal.classList.remove("active");
+            alert("申请已提交，等待学院老师认定");
+        };
+        document.getElementById("cancelApplyBtn").onclick = () => modal.classList.remove("active");
+        document.getElementById("closeModalBtn").onclick = () => modal.classList.remove("active");
+    }
+
+    // 其他辅助函数
+    function renderCertifiedList() {
+        let certifiedBody = document.getElementById("certifiedList");
+        certifiedBody.innerHTML = students.slice(0,8).map(s => `<tr><td>${s.name}</td><td>${s.difficulty}</td><td>${s.certTime}</td><td>帮扶中</td><td><button class="btn-sm edit-cert-btn" data-id="${s.id}">编辑</button> <button class="btn-sm view-cert-btn" data-id="${s.id}">详情</button></td></tr>`).join("");
+        document.querySelectorAll('.edit-cert-btn').forEach(btn => btn.addEventListener('click', (e) => { let id = btn.getAttribute('data-id'); editCertification(id); }));
+        document.querySelectorAll('.view-cert-btn').forEach(btn => btn.addEventListener('click', (e) => { let id = btn.getAttribute('data-id'); viewCertDetail(id); }));
+    }
+    function renderAlerts() {
+        let alertBody = document.getElementById("alertTableBody");
+        alertBody.innerHTML = `<tr><td>陈思琪<br><span class="text-muted">202411010101</span></td><td>月消费低</td><td><span class="tag tag-warning">高风险</span></td><td>特别困难</td><td><button class="btn-sm quickCert" data-name="陈思琪">快速认定</button></td></tr>
+                                <tr><td>刘宇航<br><span class="text-muted">202411020233</span></td><td>挂科3门</td><td><span class="tag tag-warning">中高风险</span></td><td>学业帮扶</td><td><button class="btn-sm quickCert" data-name="刘宇航">快速认定</button></td></tr>`;
+        document.querySelectorAll('.quickCert').forEach(btn => btn.addEventListener('click', (e) => { showQuickCertModal(btn.getAttribute('data-name')); }));
+    }
+    function showQuickCertModal(name) {
+        let modalBody = `<div class="form-group"><label>学生姓名</label><input value="${name}" disabled></div><div class="form-group"><label>认定等级</label><select><option>特别困难(C级)</option><option>困难(B级)</option></select></div><div class="form-group"><label>认定依据</label><textarea rows="2">系统预警：消费异常/学业预警</textarea></div>`;
+        document.getElementById("modalTitle").innerHTML = "快速认定";
+        document.getElementById("modalBody").innerHTML = modalBody;
+        document.getElementById("modalFooter").innerHTML = `<button class="btn-sm btn-sm-primary" id="confirmCertBtn">确认认定</button><button class="btn-sm" id="cancelCertBtn">取消</button>`;
+        let modal = document.getElementById("globalModal");
+        modal.classList.add("active");
+        document.getElementById("confirmCertBtn").onclick = () => { alert("已认定"); modal.classList.remove("active"); };
+        document.getElementById("cancelCertBtn").onclick = () => modal.classList.remove("active");
+        document.getElementById("closeModalBtn").onclick = () => modal.classList.remove("active");
+    }
+    function editCertification(id) { alert("编辑认定功能（模拟）"); }
+    function viewCertDetail(id) { let s = students.find(s=>s.id===id); alert(`学生详情\n姓名：${s.name}\n困难等级：${s.difficulty}\n家庭：${s.family}\n认定时间：${s.certTime}`); }
+    function renderSurveys() { let surveyList = document.getElementById("surveyList"); surveyList.innerHTML = surveys.map(s => `<div class="timeline-item"><div class="flex-between"><div><strong>${s.studentName}</strong> - ${s.date}</div><div><button class="btn-sm view-survey" data-content="${s.content}">查看详情</button></div></div><div>${s.content.substring(0,40)}...</div></div>`).join(""); document.querySelectorAll('.view-survey').forEach(btn => btn.addEventListener('click', () => { alert(`调研详情\n内容：${btn.getAttribute('data-content')}`); })); }
+    function openAddSurveyModal() { alert("新增调研记录（模拟）"); }
+    function manualCertify() { alert("手动新增认定（模拟）"); }
+
+    // 帮扶计划模块
+    function renderPlanModule() {
+        let select = document.getElementById("planStudentSelect");
+        select.innerHTML = students.map(s => `<option value="${s.name}">${s.name}</option>`).join("");
+        select.addEventListener('change', (e) => updateRecommendation(e.target.value));
+        document.getElementById("studentSearchInput").addEventListener('input', (e) => { let val = e.target.value; select.innerHTML = students.filter(s=>s.name.includes(val)).map(s=>`<option value="${s.name}">${s.name}</option>`).join(""); if(select.options.length) updateRecommendation(select.value); });
+        function updateRecommendation(name) { let s = students.find(s=>s.name===name); if(s){ document.getElementById("studentBasicInfo").innerHTML = `<strong>${s.name}</strong> | ${s.studentId}<br>困难类型：${s.difficulty}<br>家庭：${s.family}`; document.getElementById("recommendList").innerHTML = s.difficulty.includes("经济")?"• 经济资助: 国家助学金提档<br>• 学业帮扶: 朋辈辅导":"• 就业帮扶: 简历指导<br>• 心理支持: 咨询"; document.getElementById("customPlanContent").value = `针对${s.name}的帮扶计划：\n1. 经济支持\n2. 学业辅导`; } }
+        if(select.options.length) updateRecommendation(select.value);
+        document.getElementById("templateSelect").addEventListener('change', function(){ if(this.value && templateContents[this.value]){ document.getElementById("customPlanContent").value += "\n\n【"+this.value+"】\n"+templateContents[this.value]; alert("已添加模板"); this.value=""; } });
+        document.getElementById("savePlanBtn").addEventListener('click', () => { alert("帮扶计划已保存"); });
+        document.getElementById("previewPlanBtn").addEventListener('click', () => { alert(document.getElementById("customPlanContent").value); });
+        let planListDiv = document.getElementById("planList");
+        planListDiv.innerHTML = helpPlans.map(p => `<div class="timeline-item"><div class="flex-between"><div><strong>${p.studentName}</strong>（制定日期 ${p.date}）<span class="tag tag-success">${p.status}</span></div><div><button class="btn-sm view-plan-detail">查看详情</button></div></div><div>${p.content}</div></div>`).join("");
+        document.querySelectorAll('.view-plan-detail').forEach(btn => btn.addEventListener('click', () => { alert(`详细计划：\n${helpPlans[0].detail}`); }));
+    }
+
+    // 智能评估大屏图表
+    let pieChart, lineChart, barChart;
+    function initCharts() {
+        if (pieChart) pieChart.destroy();
+        if (lineChart) lineChart.destroy();
+        if (barChart) barChart.destroy();
+        const ctx1 = document.getElementById('pieChart')?.getContext('2d');
+        const ctx2 = document.getElementById('lineChart')?.getContext('2d');
+        const ctx3 = document.getElementById('barChart')?.getContext('2d');
+        if (ctx1) {
+            pieChart = new Chart(ctx1, { type: 'pie', data: { labels: ['经济困难', '学业困难', '心理困难', '就业困难', '发展困难'], datasets: [{ data: [58, 22, 12, 5, 3], backgroundColor: ['#2c7da0', '#61a5c2', '#89c2d9', '#a9d6e5', '#cfe8ef'] }] }, options: { responsive: true, maintainAspectRatio: true, onClick: (e, activeEls) => { if(activeEls.length) alert(`点击了${activeEls[0].label}类别，占比${activeEls[0].dataset.data[activeEls[0].index]}%`); } } });
+        }
+        if (ctx2) {
+            lineChart = new Chart(ctx2, { type: 'line', data: { labels: ['2024.09', '2024.10', '2024.11', '2024.12', '2025.01', '2025.02', '2025.03'], datasets: [{ label: '预警人数', data: [32, 30, 28, 25, 22, 20, 18], borderColor: '#e67e22', tension: 0.3, fill: false }] }, options: { responsive: true, onClick: (e, activeEls) => { if(activeEls.length) alert(`点击月份：${activeEls[0].label}，预警人数：${activeEls[0].dataset.data[activeEls[0].index]}人`); } } });
+        }
+        if (ctx3) {
+            barChart = new Chart(ctx3, { type: 'bar', data: { labels: ['信息学院', '经管学院', '人文学院', '理学学院', '工程学院'], datasets: [{ label: '帮扶覆盖率 (%)', data: [100, 98, 100, 95, 97], backgroundColor: '#2c7da0' }, { label: '预警下降率 (%)', data: [35, 28, 42, 30, 32], backgroundColor: '#e9c46a' }] }, options: { responsive: true, onClick: (e, activeEls) => { if(activeEls.length) alert(`点击学院：${activeEls[0].label}，${activeEls[0].dataset.label}：${activeEls[0].dataset.data[activeEls[0].index]}%`); } } });
+        }
+        document.getElementById("dashboardStats").innerHTML = `<div class="stat-card"><div class="stat-number">${students.length}</div><div>总帮扶学生数</div></div><div class="stat-card"><div class="stat-number">86%</div><div>学业预警解除率</div></div><div class="stat-card"><div class="stat-number">92%</div><div>就业帮扶落实率</div></div><div class="stat-card"><div class="stat-number">4.6</div><div>满意度</div></div>`;
+        document.getElementById("collegeRanking").innerHTML = `<table class="data-table"><thead><tr><th>学院</th><th>帮扶覆盖率</th><th>预警下降率</th><th>就业率(困难生)</th><th>综合评分</th></tr></thead><tbody><tr><td>信息学院</td><td>100%</td><td>35%</td><td>94%</td><td>96.2</td></tr><tr><td>经管学院</td><td>98%</td><td>28%</td><td>91%</td><td>91.5</td></tr><tr><td>人文学院</td><td>100%</td><td>42%</td><td>88%</td><td>94.0</td></tr></tbody></table>`;
+        document.querySelectorAll('.stat-card').forEach(card => card.addEventListener('click', () => alert("下钻查看详细数据（模拟）")));
+    }
+
+    // 视图切换（核心修复）
+    const views = { identify: 'viewIdentify', archives: 'viewArchives', plan: 'viewPlan', tracking: 'viewTracking', dashboard: 'viewDashboard' };
+    function activateView(viewId) {
+        // 隐藏所有视图
+        Object.values(views).forEach(v => document.getElementById(v).classList.remove('active-view'));
+        // 显示选中视图
+        const targetView = document.getElementById(views[viewId]);
+        if (targetView) targetView.classList.add('active-view');
+        // 根据视图加载数据
+        if (viewId === 'archives') renderStudentTable();
+        if (viewId === 'tracking') renderTracking();
+        if (viewId === 'identify') { renderApplyList(); renderCertifiedList(); renderAlerts(); renderSurveys(); }
+        if (viewId === 'plan') renderPlanModule();
+        if (viewId === 'dashboard') initCharts();
+        // 更新侧边栏激活样式
+        document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+        const activeNav = Array.from(document.querySelectorAll('.nav-item')).find(nav => nav.getAttribute('data-view') === viewId);
+        if (activeNav) activeNav.classList.add('active');
+    }
+
+    // 事件绑定
+    document.getElementById("exportArchivesBtn")?.addEventListener("click", exportArchives);
+    document.getElementById("exportTrackingBtn")?.addEventListener("click", exportTracking);
+    document.getElementById("openAddRecordModalBtn")?.addEventListener("click", openAddRecordModal);
+    document.getElementById("manualAddBtn")?.addEventListener("click", manualCertify);
+    document.getElementById("addSurveyBtn")?.addEventListener("click", openAddSurveyModal);
+    document.getElementById("newArchiveBtn")?.addEventListener("click", () => alert("新建档案模拟"));
+    document.getElementById("searchBtn")?.addEventListener("click", () => { currentArchivesFilter = document.getElementById("searchInput").value; archivesCurrentPage = 1; renderStudentTable(); });
+    let trackSelect = document.getElementById("trackStudentSelect");
+    if(trackSelect){ trackSelect.innerHTML = `<option value="全部">全部学生</option>`+students.map(s=>`<option>${s.name}</option>`).join(""); trackSelect.addEventListener("change", (e) => { currentTrackingStudentFilter = e.target.value; trackingCurrentPage = 1; renderTracking(); }); }
+    document.getElementById("refreshAlerts")?.addEventListener("click", () => alert("预警已刷新"));
+    document.getElementById("newStudentApplyBtn")?.addEventListener("click", newStudentApply);
+
+    // 绑定菜单点击事件
+    document.querySelectorAll('.nav-item').forEach(nav => {
+        const view = nav.getAttribute('data-view');
+        if (view && views[view]) {
+            nav.addEventListener('click', () => activateView(view));
+        }
+    });
+
+    // 默认激活识别与认定模块
+    activateView('identify');
+    renderStudentTable();
+    renderTracking();
+</script>
+</body>
+</html>
